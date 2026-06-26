@@ -8,7 +8,14 @@ def is_valid_email(email: str) -> bool:
     """Check if a string is a valid email address."""
     if not isinstance(email, str):
         return False
-    pattern = r"^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$"
+    if len(email) > 254:
+        return False
+    pattern = (
+        r"^[a-zA-Z0-9_%+-]+(\.[a-zA-Z0-9_%+-]+)*"
+        r"@[a-zA-Z0-9]([a-zA-Z0-9-]*[a-zA-Z0-9])?"
+        r"(\.[a-zA-Z0-9]([a-zA-Z0-9-]*[a-zA-Z0-9])?)*"
+        r"\.[a-zA-Z]{2,}$"
+    )
     return bool(re.match(pattern, email))
 
 
@@ -25,7 +32,9 @@ def is_valid_url(url: str) -> bool:
     """Check if a string is a valid URL."""
     if not isinstance(url, str):
         return False
-    pattern = r"^https?://[a-zA-Z0-9]([a-zA-Z0-9\-]*[a-zA-Z0-9])?(\.[a-zA-Z0-9]([a-zA-Z0-9\-]*[a-zA-Z0-9])?)*(/[^\s]*)?$"
+    if len(url) > 2083:
+        return False
+    pattern = r"^https?://[a-zA-Z0-9]([a-zA-Z0-9-]*[a-zA-Z0-9])?(\.[a-zA-Z0-9]([a-zA-Z0-9-]*[a-zA-Z0-9])?)*(/[^\s]*)?$"
     return bool(re.match(pattern, url))
 
 

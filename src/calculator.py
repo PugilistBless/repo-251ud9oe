@@ -37,10 +37,17 @@ def sqrt(n: float) -> float:
     return math.sqrt(n)
 
 
-def factorial(n: int) -> int:
-    """Return the factorial of a non-negative integer."""
+def factorial(n: int, *, max_n: int = 10000) -> int:
+    """Return the factorial of a non-negative integer.
+
+    Args:
+        n: The non-negative integer to compute the factorial of.
+        max_n: Upper bound on n to prevent excessive computation (default 10000).
+    """
     if not isinstance(n, int) or n < 0:
         raise ValueError("Factorial is only defined for non-negative integers")
+    if n > max_n:
+        raise ValueError(f"Input too large: n={n} exceeds max_n={max_n}")
     if n == 0:
         return 1
     result = 1
