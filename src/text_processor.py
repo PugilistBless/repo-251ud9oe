@@ -3,6 +3,8 @@
 import re
 from collections import Counter
 
+from src.shared_utils import require_string
+
 
 def word_count(text: str) -> int:
     """Count the number of words in a text."""
@@ -22,8 +24,7 @@ def char_count(text: str, include_spaces: bool = True) -> int:
 
 def reverse_string(text: str) -> str:
     """Reverse a string."""
-    if not isinstance(text, str):
-        raise TypeError("Input must be a string")
+    require_string(text)
     return text[::-1]
 
 
@@ -37,15 +38,13 @@ def is_palindrome(text: str) -> bool:
 
 def capitalize_words(text: str) -> str:
     """Capitalize the first letter of each word."""
-    if not isinstance(text, str):
-        raise TypeError("Input must be a string")
+    require_string(text)
     return " ".join(word.capitalize() for word in text.split())
 
 
 def truncate(text: str, max_length: int, suffix: str = "...") -> str:
     """Truncate text to a maximum length, appending a suffix if truncated."""
-    if not isinstance(text, str):
-        raise TypeError("Input must be a string")
+    require_string(text)
     if max_length < len(suffix):
         raise ValueError("max_length must be at least as long as the suffix")
     if len(text) <= max_length:
@@ -55,8 +54,7 @@ def truncate(text: str, max_length: int, suffix: str = "...") -> str:
 
 def slugify(text: str) -> str:
     """Convert text to a URL-friendly slug."""
-    if not isinstance(text, str):
-        raise TypeError("Input must be a string")
+    require_string(text)
     text = text.lower().strip()
     text = re.sub(r"[^\w\s-]", "", text)
     text = re.sub(r"[\s_]+", "-", text)
@@ -81,8 +79,7 @@ def most_common_words(text: str, n: int = 5) -> list[tuple[str, int]]:
 
 def remove_duplicates(text: str) -> str:
     """Remove duplicate words from text while preserving order."""
-    if not isinstance(text, str):
-        raise TypeError("Input must be a string")
+    require_string(text)
     seen = set()
     result = []
     for word in text.split():

@@ -3,18 +3,18 @@
 import math
 from collections import Counter
 
+from src.shared_utils import require_non_empty
+
 
 def mean(data: list[float]) -> float:
     """Calculate the arithmetic mean of a list of numbers."""
-    if not data:
-        raise ValueError("Cannot compute mean of empty list")
+    require_non_empty(data, "mean")
     return sum(data) / len(data)
 
 
 def median(data: list[float]) -> float:
     """Calculate the median of a list of numbers."""
-    if not data:
-        raise ValueError("Cannot compute median of empty list")
+    require_non_empty(data, "median")
     sorted_data = sorted(data)
     n = len(sorted_data)
     mid = n // 2
@@ -25,8 +25,7 @@ def median(data: list[float]) -> float:
 
 def mode(data: list) -> list:
     """Return the mode(s) of a list. Returns a list of most common values."""
-    if not data:
-        raise ValueError("Cannot compute mode of empty list")
+    require_non_empty(data, "mode")
     counts = Counter(data)
     max_count = max(counts.values())
     return sorted([item for item, count in counts.items() if count == max_count])
@@ -34,8 +33,7 @@ def mode(data: list) -> list:
 
 def variance(data: list[float], population: bool = True) -> float:
     """Calculate the variance of a list of numbers."""
-    if not data:
-        raise ValueError("Cannot compute variance of empty list")
+    require_non_empty(data, "variance")
     if len(data) == 1 and not population:
         raise ValueError("Cannot compute sample variance with single value")
     avg = mean(data)
@@ -51,8 +49,7 @@ def standard_deviation(data: list[float], population: bool = True) -> float:
 
 def percentile(data: list[float], p: float) -> float:
     """Calculate the p-th percentile of a list of numbers."""
-    if not data:
-        raise ValueError("Cannot compute percentile of empty list")
+    require_non_empty(data, "percentile")
     if not 0 <= p <= 100:
         raise ValueError("Percentile must be between 0 and 100")
     sorted_data = sorted(data)
@@ -83,8 +80,7 @@ def correlation(x: list[float], y: list[float]) -> float:
 
 def z_score(value: float, data: list[float]) -> float:
     """Calculate the z-score of a value relative to a dataset."""
-    if not data:
-        raise ValueError("Cannot compute z-score of empty list")
+    require_non_empty(data, "z-score")
     std = standard_deviation(data)
     if std == 0:
         raise ValueError("Cannot compute z-score when standard deviation is zero")

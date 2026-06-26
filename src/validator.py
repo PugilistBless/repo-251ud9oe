@@ -3,6 +3,8 @@
 import re
 from typing import Any
 
+from src.shared_utils import is_numeric
+
 
 def is_valid_email(email: str) -> bool:
     """Check if a string is a valid email address."""
@@ -55,18 +57,14 @@ def is_non_empty_string(value: Any) -> bool:
 
 def is_positive_number(value: Any) -> bool:
     """Check if a value is a positive number."""
-    if not isinstance(value, (int, float)):
-        return False
-    if isinstance(value, bool):
+    if not is_numeric(value):
         return False
     return value > 0
 
 
 def is_in_range(value: float, min_val: float, max_val: float) -> bool:
     """Check if a number is within a specified range (inclusive)."""
-    if not isinstance(value, (int, float)):
-        return False
-    if isinstance(value, bool):
+    if not is_numeric(value):
         return False
     return min_val <= value <= max_val
 

@@ -1,10 +1,11 @@
 """Sorting algorithm implementations."""
 
+from src.shared_utils import require_list
+
 
 def bubble_sort(arr: list) -> list:
     """Sort a list using bubble sort algorithm. Returns a new sorted list."""
-    if not isinstance(arr, list):
-        raise TypeError("Input must be a list")
+    require_list(arr)
     result = arr.copy()
     n = len(result)
     for i in range(n):
@@ -20,8 +21,7 @@ def bubble_sort(arr: list) -> list:
 
 def insertion_sort(arr: list) -> list:
     """Sort a list using insertion sort algorithm. Returns a new sorted list."""
-    if not isinstance(arr, list):
-        raise TypeError("Input must be a list")
+    require_list(arr)
     result = arr.copy()
     for i in range(1, len(result)):
         key = result[i]
@@ -35,8 +35,7 @@ def insertion_sort(arr: list) -> list:
 
 def merge_sort(arr: list) -> list:
     """Sort a list using merge sort algorithm. Returns a new sorted list."""
-    if not isinstance(arr, list):
-        raise TypeError("Input must be a list")
+    require_list(arr)
     if len(arr) <= 1:
         return arr.copy()
     mid = len(arr) // 2
@@ -63,8 +62,7 @@ def _merge(left: list, right: list) -> list:
 
 def quick_sort(arr: list) -> list:
     """Sort a list using quick sort algorithm. Returns a new sorted list."""
-    if not isinstance(arr, list):
-        raise TypeError("Input must be a list")
+    require_list(arr)
     if len(arr) <= 1:
         return arr.copy()
     pivot = arr[len(arr) // 2]
@@ -76,8 +74,7 @@ def quick_sort(arr: list) -> list:
 
 def selection_sort(arr: list) -> list:
     """Sort a list using selection sort algorithm. Returns a new sorted list."""
-    if not isinstance(arr, list):
-        raise TypeError("Input must be a list")
+    require_list(arr)
     result = arr.copy()
     n = len(result)
     for i in range(n):
@@ -91,8 +88,7 @@ def selection_sort(arr: list) -> list:
 
 def binary_search(arr: list, target) -> int:
     """Search for target in a sorted list. Returns index or -1 if not found."""
-    if not isinstance(arr, list):
-        raise TypeError("Input must be a list")
+    require_list(arr)
     left, right = 0, len(arr) - 1
     while left <= right:
         mid = (left + right) // 2
